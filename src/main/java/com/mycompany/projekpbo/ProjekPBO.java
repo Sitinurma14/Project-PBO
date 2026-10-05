@@ -11,17 +11,24 @@ package com.mycompany.projekpbo;
 public class ProjekPBO {
 
     public static void main(String[] args) {
-        System.out.println("APLIKASI PENCATAT KEUANGAN PRIBADI");
+        System.out.println("APLIKASI PENCATAT KEUANGAN PRIBADI\n");
         
-        CatatanKeuangan dompetDigital = new CatatanKeuangan();
+        Civitas pengguna = new CatatanKeuangan("Siti Nurmawati", "Mahasiswa D3 Manajemen Informatika");
+        pengguna.tampilkanIdentitas();
         
-        System.out.println("Saldo Awal: Rp " + dompetDigital.getSaldo());
-        
-         System.out.println("\nMELAKUKAN TRANSAKSI");
-         
-        dompetDigital.tambahPemasukan("Uang Saku Bulan Ini", 500000);
-        dompetDigital.tambahPengeluaran("Beli Buku Kuliah", 75000);
-        
-        System.out.println("\nSaldo Akhir: Rp " + dompetDigital.getSaldo());
+        if (pengguna instanceof Transaksi) {
+            Transaksi t = (Transaksi) pengguna;
+            System.out.println("\nSaldo Awal: Rp " + t.getSaldo());
+            
+            System.out.println("\nMELAKUKAN TRANSAKSI");
+            t.tambahPemasukan("Uang Saku Bulan Ini", 500000);
+            
+            if (t instanceof CatatanKeuangan) {
+                CatatanKeuangan ck = (CatatanKeuangan) t;
+                ck.tambahPengeluaran("Beli Buku Kuliah", 75000);
+                
+                ck.tampilkanLaporan();
+            }
+        }
     }
 }

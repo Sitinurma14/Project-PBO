@@ -9,11 +9,12 @@ import java.util.ArrayList;
  *
  * @author AXIOO
  */
-public class Transaksi {
+public abstract class Transaksi extends Civitas {
     protected int saldo;
     protected ArrayList<String> riwayat;
     
-    public Transaksi() {
+    public Transaksi(String nama, String statusPeran) {
+        super(nama, statusPeran);
         this.saldo = 0;
         this.riwayat = new ArrayList<>();
     }
@@ -34,10 +35,8 @@ public class Transaksi {
         return this.riwayat;
     }
 
-    public void setRiwayat(ArrayList<String> riwayat) {
-        this.riwayat = riwayat;
-    }
-    
+    public abstract void tampilkanLaporan();
+
     public void tambahPemasukan(String keterangan, int nominal) {
         if (nominal > 0) {
             this.saldo += nominal;
@@ -48,5 +47,3 @@ public class Transaksi {
         }
     }
 }
-    
-

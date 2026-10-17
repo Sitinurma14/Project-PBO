@@ -24,10 +24,14 @@ public abstract class Transaksi extends Civitas {
     }
 
     public void setSaldo(int saldo) {
-        if (saldo >= 0) {
-            this.saldo = saldo;
-        } else {
-            System.out.println("Saldo tidak boleh negatif!");
+        try {
+            if (saldo >= 0) {
+                this.saldo = saldo;
+            } else {
+                throw new IllegalArgumentException("Saldo tidak boleh negatif!");
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("[ERROR] " + e.getMessage());
         }
     }
 
@@ -38,12 +42,17 @@ public abstract class Transaksi extends Civitas {
     public abstract void tampilkanLaporan();
 
     public void tambahPemasukan(String keterangan, int nominal) {
-        if (nominal > 0) {
+        try {
+            if (nominal <= 0) {
+                throw new IllegalArgumentException("Nominal pemasukan harus lebih dari 0!");
+            }
             this.saldo += nominal;
             this.riwayat.add("[+] " + keterangan + " : Rp " + nominal);
             System.out.println("Berhasil menambahkan pemasukan sebesar Rp " + nominal);
-        } else {
-            System.out.println("Nominal pemasukan harus lebih dari 0!");
+        } catch (IllegalArgumentException e) {
+            System.out.println("[ERROR Pemasukan] " + e.getMessage());
+        } finally {
+            System.out.println("-> Proses validasi pemasukan selesai.\n");
         }
     }
 }

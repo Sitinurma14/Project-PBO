@@ -13,22 +13,22 @@ public class ProjekPBO {
     public static void main(String[] args) {
         System.out.println("APLIKASI PENCATAT KEUANGAN PRIBADI\n");
         
-        Civitas pengguna = new CatatanKeuangan("Siti Nurmawati", "Mahasiswa D3 Manajemen Informatika");
+        CatatanKeuangan pengguna = new CatatanKeuangan("Siti Nurmawati", "Mahasiswa D3 Manajemen Informatika");
         pengguna.tampilkanIdentitas();
         
-        if (pengguna instanceof Transaksi) {
-            Transaksi t = (Transaksi) pengguna;
-            System.out.println("\nSaldo Awal: Rp " + t.getSaldo());
-            
-            System.out.println("\nMELAKUKAN TRANSAKSI");
-            t.tambahPemasukan("Uang Saku Bulan Ini", 500000);
-            
-            if (t instanceof CatatanKeuangan) {
-                CatatanKeuangan ck = (CatatanKeuangan) t;
-                ck.tambahPengeluaran("Beli Buku Kuliah", 75000);
-                
-                ck.tampilkanLaporan();
-            }
-        }
+        System.out.println("\n--- MELAKUKAN TRANSAKSI & PENGUJIAN EXCEPTION ---");
+        
+        pengguna.tambahPemasukan("Uang Saku Bulan Ini", 500000);
+        
+        pengguna.tambahPemasukan("Bonus Beasiswa", -50000); 
+
+        Kategori katBuku = new Kategori("Pendidikan", "Pengeluaran");
+        Kategori katNongkrong = new Kategori("Hiburan", "Pengeluaran");
+
+        pengguna.tambahPengeluaran("Beli Buku Kuliah", 75000, katBuku);
+
+        pengguna.tambahPengeluaran("Beli Laptop Baru", 10000000, katNongkrong);
+
+        pengguna.tampilkanLaporan();
     }
 }

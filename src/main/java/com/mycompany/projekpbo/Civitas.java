@@ -19,4 +19,3 @@ public abstract class Civitas {
     
     public abstract void tampilkanIdentitas();
 }
-    

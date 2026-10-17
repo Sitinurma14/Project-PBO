@@ -3,15 +3,24 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.mycompany.projekpbo;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
  * @author AXIOO
  */
 public class CatatanKeuangan extends Transaksi implements LaporanFinansial, Notifikasi {
+  
+    private List<Kategori> daftarKategori;
     
     public CatatanKeuangan(String nama, String statusPeran) {
         super(nama, statusPeran);
+        this.daftarKategori = new ArrayList<>();
+    }
+    
+    public void tambahKategori(Kategori kategori) {
+        daftarKategori.add(kategori);
     }
     
     @Override
@@ -19,6 +28,7 @@ public class CatatanKeuangan extends Transaksi implements LaporanFinansial, Noti
         System.out.println("=== IDENTITAS PENGGUNA ===");
         System.out.println("Nama  : " + this.nama);
         System.out.println("Peran : " + this.statusPeran);
+        System.out.println("Jumlah Kategori Terdaftar: " + daftarKategori.size());
     }
 
     @Override
@@ -33,13 +43,18 @@ public class CatatanKeuangan extends Transaksi implements LaporanFinansial, Noti
             }
         }
         
+        System.out.println("\n--- DAFTAR KATEGORI TERKAIT ---");
+        for (Kategori k : daftarKategori) {
+            k.tampilkanInfoKategori();
+        }
+        
         cetakFooterLaporan(this.saldo);
     }
     
     @Override
     public void cetakHeaderLaporan() {
         System.out.println("\n==========================================");
-        System.out.println("          LAPORAN KEUANGAN PRIBADI        ");
+        System.out.println("        LAPORAN KEUANGAN PRIBADI          ");
         System.out.println("==========================================");
     }
 
@@ -57,22 +72,40 @@ public class CatatanKeuangan extends Transaksi implements LaporanFinansial, Noti
     
     @Override
     public void tambahPemasukan(String keterangan, int nominal) {
-        if (nominal > 0) {
+        try {
+            if (nominal <= 0) {
+                throw new IllegalArgumentException("Nominal pemasukan tidak valid!");
+            }
             this.saldo += nominal;
             this.riwayat.add("[+] (Catatan Mahasiswa) " + keterangan + " : Rp " + nominal);
             kirimPemberitahuan("Pemasukan berhasil dicatat senilai Rp " + nominal);
+        } catch (IllegalArgumentException e) {
+            kirimPemberitahuan("Gagal: " + e.getMessage());
+        } finally {
+            System.out.println("-> Eksekusi Pemasukan selesai.\n");
         }
     }
-    
-    public void tambahPengeluaran(String keterangan, int nominal) {
-        if (nominal > 0 && nominal <= this.saldo) {
+
+    public void tambahPengeluaran(String keterangan, int nominal, Kategori kategori) {
+        try {
+            if (nominal <= 0) {
+                throw new IllegalArgumentException("Nominal pengeluaran harus lebih dari 0!");
+            }
+            if (nominal > this.saldo) {
+                throw new SaldoTidakCukupException("Saldo Anda tidak mencukupi untuk transaksi ini!");
+            }
+            
             this.saldo -= nominal;
-            this.riwayat.add("[-] " + keterangan + " : Rp " + nominal);
+            this.riwayat.add("[-] " + keterangan + " (" + kategori + ") : Rp " + nominal);
+            tambahKategori(kategori); 
             kirimPemberitahuan("Pengeluaran berhasil dicatat senilai Rp " + nominal);
-        } else if (nominal > this.saldo) {
-            kirimPemberitahuan("Gagal! Saldo Anda tidak mencukupi.");
-        } else {
-            kirimPemberitahuan("Nominal pengeluaran tidak valid!");
+            
+        } catch (SaldoTidakCukupException e) {
+            kirimPemberitahuan("GAGAL TRANSAKSI: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            kirimPemberitahuan("GAGAL VALIDASI: " + e.getMessage());
+        } finally {
+            System.out.println("-> Blok finally: Proses pengeluaran ('" + keterangan + "') diproses.\n");
         }
     }
 }

@@ -1,0 +1,20 @@
+==========================================
+        LAPORAN KEUANGAN PRIBADI          
+==========================================
+Nama  : Siti Nurmawati
+Peran : Mahasiswa D3 Manajemen Informatika
+
+--- RIWAYAT TRANSAKSI ---
+  [+] (Catatan Mahasiswa) Uang Saku Bulan Ini : Rp 500000
+  [-] Beli Buku Kuliah (Pendidikan) : Rp 75000
+  [-] Beli Pulpen & Binder (Pendidikan) : Rp 25000
+
+--- DAFTAR KATEGORI TERKAIT ---
+  [Kategori: Pendidikan (Pengeluaran)]
+
+--- REKAP PENGELUARAN PER KATEGORI ---
+  Pendidikan : Rp 100000
+
+------------------------------------------
+Total Saldo Terkini: Rp 400000
+==========================================

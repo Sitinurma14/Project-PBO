@@ -1,2 +1,3 @@
-com\mycompany\projekpbo\ProjekPBO.class
-com\mycompany\projekpbo\CatatanKeuangan.class
+com\mycompany\projekpbo\KeuanganView.class
+com\mycompany\projekpbo\KeuanganController.class
+com\mycompany\projekpbo\KeuanganJavaFXApp.class

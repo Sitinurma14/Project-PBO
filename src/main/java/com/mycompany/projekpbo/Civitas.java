@@ -4,11 +4,15 @@
  */
 package com.mycompany.projekpbo;
 
+import java.io.Serializable;
+
 /**
  *
  * @author AXIOO
  */
-public abstract class Civitas {
+public abstract class Civitas implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     protected String nama;
     protected String statusPeran;
 
@@ -16,6 +20,6 @@ public abstract class Civitas {
         this.nama = nama;
         this.statusPeran = statusPeran;
     }
-    
+
     public abstract void tampilkanIdentitas();
 }
